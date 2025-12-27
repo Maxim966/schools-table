@@ -1,0 +1,89 @@
+@use './variables' as *;
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+body {
+	font-family: $font-gotham;
+	font-size: $main-size;
+	font-weight: 400;
+	min-height: 100vh;
+	line-height: 130%;
+	background: $background-main;
+}
+
+img {
+	height: auto;
+	max-width: 100%;
+	object-fit: cover;
+}
+
+a {
+	text-decoration: none;
+}
+
+.list-reset {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.input-reset {
+	-webkit-appearance: none;
+	appearance: none;
+	border: none;
+	border-radius: 0;
+	background-color: $white;
+
+	&::-webkit-search-decoration,
+	&::-webkit-search-cancel-button,
+	&::-webkit-search-results-button,
+	&::-webkit-search-results-decoration {
+		display: none;
+	}
+}
+
+select {
+	appearance: none;
+	-webkit-appearance: none;
+	-moz-appearance: none;
+	background-color: transparent;
+	border: none;
+	padding: 0;
+	margin: 0;
+	width: 100%;
+	font-family: inherit;
+	font-size: inherit;
+	cursor: pointer;
+	line-height: inherit;
+	color: inherit;
+
+	&::-ms-expand {
+		display: none;
+	}
+
+	outline: none;
+}
+
+button {
+	cursor: pointer;
+	border: none;
+	outline: none;
+	background: transparent;
+}
+
+.block {
+	padding: 48px;
+}
+
+.container {
+	margin: 0 auto;
+	padding: $container-offset;
+	max-width: $container-width;
+	border-radius: $main-size;
+	color: $main-color;
+	background-color: $white;
+}

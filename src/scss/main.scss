@@ -1,0 +1,10 @@
+@forward './mixins';
+@forward './fonts';
+@forward './variables';
+@forward './global';
+@import './vendor/normalize.css';
+
+.icon {
+	fill: white;
+	stroke: red;
+}
