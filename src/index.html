@@ -9,7 +9,63 @@
 </head>
 
 <body>
-	<h1>Hello</h1>
+	<div class="block">
+		<div class="container">
+			<header class="header">
+				<div class="header__top">
+					<h1 class="header__title">Таблица учреждений</h1>
+					<div class="header__wrapper">
+						<div class="search-input-wrapper">
+							<input class="header__search-input input-reset" type="text" name="search" placeholder="Поиск"
+								id="header-search">
+							<div class="header__search-buttons">
+								<button type="button" class="header__search-btn" aria-label="Выполнить поиск" title="Найти"
+									style="display: none;">
+									<svg class="header__search-icon" width="24" height="24">
+										<use href="svg/icons/search.svg"></use>
+									</svg>
+								</button>
+								<button type="button" class="header__clear-btn" aria-label="Очистить поиск" title="Очистить"
+									style="display: none;">
+									<svg class="header__clear-icon" width="24" height="24">
+										<use href="svg/icons/cross.svg"></use>
+									</svg>
+								</button>
+							</div>
+						</div>
+						<button class="header__button-download">
+							<svg class="header__button-icon" width="24" height="24">
+								<use href="svg/icons/button.svg"></use>
+							</svg>
+							<span>Скачать</span>
+						</button>
+					</div>
+				</div>
+				<div class="header__bottom bottom-filter">
+					<button class="bottom-filter__date date" type="button" aria-expanded="false">
+						<span class="date__value">09 января 2024 - 15 января 2024</span>
+						<svg class="icon" width="24" height="24">
+							<use href="svg/icons/calendar.svg"></use>
+						</svg>
+					</button>
+					<select value="Регионы" class="bottom-filter__select bottom-filter__region" id="fiter-region">
+						<option name="Все регионы">Все регионы</option>
+					</select>
+					<select value="Фед. округи" class="bottom-filter__select bottom-filter__district" id="filter-district">
+						<option name="Все фед. округи">Все фед. округи</option>
+					</select>
+					<select value="Образовательные учреждения" class="bottom-filter__select bottom-filter__type" id="filter-type">
+						<option name="Все виды">Все виды</option>
+					</select>
+					<select value="Статусы" class="bottom-filter__select bottom-filter__status" id="filter-status">
+						<option name="Действующие">Действующие</option>
+						<option name="Недействующие">Недействующие</option>
+					</select>
+				</div>
+			</header>
+		</div>
+	</div>
+
 	<script src="js/app.min.js"></script>
 </body>
 
