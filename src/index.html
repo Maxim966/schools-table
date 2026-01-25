@@ -63,6 +63,99 @@
 					</select>
 				</div>
 			</header>
+			<main class="main">
+				<div class="table">
+					<table class="table-data">
+						<thead>
+							<tr>
+								<th scope="col" class="table__sort table__sort--checkbox">
+									<div class="table__sort-content">
+										<input type="checkbox" class="table__select-all" id="select-all"
+											aria-label="Выбрать все строки таблицы">
+										<button class="table__sort-button" data-sort="region" aria-label="Сортировать по региону">
+											<span class="table__sort-text">Регион</span>
+											<svg class="icon icon--sort" width="16" height="16" aria-hidden="true">
+												<use href="svg/icons/sort.svg"></use>
+											</svg>
+										</button>
+									</div>
+								</th>
+								<th scope="col" class="table__sort">
+									<button class="table__sort-button" data-sort="district">
+										Фед. округи
+										<svg class="icon" width="24" height="24">
+											<use href="svg/icons/sort.svg"></use>
+										</svg>
+									</button>
+								</th>
+								<th scope="col" class="table__sort">
+									<button class="table__sort-button" data-sort="district">
+										Названия
+										<svg class="icon" width="24" height="24">
+											<use href="svg/icons/sort.svg"></use>
+										</svg>
+									</button>
+								</th>
+								<th scope="col" class="table__sort">
+									<button class="table__sort-button" data-sort="address">
+										Адрес
+										<svg class="icon" width="24" height="24">
+											<use href="svg/icons/sort.svg"></use>
+										</svg>
+									</button>
+								</th>
+								<th scope="col" class="table__sort">
+									<button class="table__sort-button" data-sort="education">
+										Уровень образования
+										<svg class="icon" width="24" height="24">
+											<use href="svg/icons/sort.svg"></use>
+										</svg>
+									</button>
+								</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr>
+								<td>
+									<input type="checkbox" class="table__select-check" id="select-1" aria-label="Область">
+									<span class="table__region">Белгородская область</span>
+								</td>
+								<td>
+									<span class="table__district">Центральный федеральный округ</span>
+								</td>
+								<td>
+									<span class="table__name">МБОУ Средняя общеобразовательная школа №2</span>
+								</td>
+								<td>
+									<span class="table__address">ул. Николая Гондатти, д. 13 ул. Н. Гондатти 13 ; ул. Н. Зелинского
+										22</span>
+								</td>
+								<td>
+									<span class="table__education">Среднее</span>
+								</td>
+							</tr>
+							<tr>
+								<td>
+									<input type="checkbox" class="table__select-check" id="select-2" aria-label="Область">
+									<span class="table__region">Брянская область</span>
+								</td>
+								<td>
+									<span class="table__district">Центральный федеральный округ</span>
+								</td>
+								<td>
+									<span class="table__name">МБОУ Основная общеобразовательная школа №3</span>
+								</td>
+								<td>
+									<span class="table__address">с. Засечное, ул. Изумрудная 8А</span>
+								</td>
+								<td>
+									<span class="table__education">Среднее</span>
+								</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</main>
 		</div>
 	</div>
 
