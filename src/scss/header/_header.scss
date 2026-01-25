@@ -1,0 +1,61 @@
+@use '../variables' as *;
+@use '../mixins' as *;
+@use './forms' as *;
+
+.header {
+	display: flex;
+	flex-direction: column;
+	row-gap: 24px;
+	margin-bottom: 24px;
+	&__top {
+		@include flex-all-sb;
+	}
+
+	&__title {
+		margin: 0;
+		line-height: 120%;
+	}
+
+	&__wrapper {
+		@include flex;
+		column-gap: 20px;
+	}
+
+	&__search-input {
+		@extend .ui-field;
+		min-width: 300px;
+		::placeholder {
+			color: $placeholder-color;
+			font-weight: 400;
+		}
+	}
+
+	&__button {
+		&-download {
+			@include flex-all-sb;
+			min-width: 147px;
+			border-radius: 10px;
+			padding: 15px 25px;
+			text-align: center;
+			background-color: $green-default;
+			font-weight: 500;
+		}
+	}
+}
+
+.bottom-filter {
+	display: flex;
+	gap: 12px;
+	&__date,
+	&__select {
+		@extend .ui-field;
+	}
+
+	&__region,
+	&__district,
+	&__type,
+	&__status {
+		@extend .ui-select;
+		flex: 1 1 180px;
+	}
+}

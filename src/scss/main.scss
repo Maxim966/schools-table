@@ -2,9 +2,7 @@
 @forward './fonts';
 @forward './variables';
 @forward './global';
+@forward './header';
+@forward './forms';
+@forward './calendar';
 @import './vendor/normalize.css';
-
-.icon {
-	fill: white;
-	stroke: red;
-}

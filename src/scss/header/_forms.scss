@@ -1,0 +1,23 @@
+@use '../variables' as *;
+
+.ui-field {
+	border: 1px solid $border-color;
+	border-radius: 10px;
+	padding: 18px 24px;
+	outline: none;
+
+	&.ui-select {
+		appearance: none;
+		background-image: url('../svg/icons/arrow-select.svg');
+		background-repeat: no-repeat;
+		background-position: right 29px center;
+		background-size: $size-12;
+		width: 100%;
+		padding-right: 50px;
+		cursor: pointer;
+
+		&::-ms-expand {
+			display: none;
+		}
+	}
+}

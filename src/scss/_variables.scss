@@ -5,7 +5,7 @@ $container-width: calc($content-width + ($container-offset * 2));
 
 // шрифты
 $font-gotham:
-	'GothamPro',
+	'Gotham Pro',
 	-apple-system,
 	BlinkMacSystemFont,
 	'Segoe UI',
@@ -13,12 +13,13 @@ $font-gotham:
 	sans-serif;
 $font-manrope:
 	'Manrope',
-	'GothamPro',
 	-apple-system,
 	sans-serif;
 
 // размеры
 $main-size: 16px;
+$size-24: 24px;
+$size-12: 12px;
 
 // цвета
 $main-color: #0e0e10;
