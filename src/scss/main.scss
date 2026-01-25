@@ -2,7 +2,8 @@
 @forward './fonts';
 @forward './variables';
 @forward './global';
-@forward './header';
-@forward './forms';
-@forward './calendar';
+@forward './header/header';
+@forward './header/forms';
+@forward './header/calendar';
+@forward './table';
 @import './vendor/normalize.css';
