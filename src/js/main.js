@@ -164,9 +164,192 @@
 		}
 	}
 
+	//календарь
+	function initDatePicker() {
+		modal = document.getElementById('datepicker-modal');
+		trigger = document.getElementById('open-datepicker');
+		calendarDays = document.getElementById('calendar-days');
+		monthYear = document.getElementById('current-month-year');
+		prevBtn = document.getElementById('prev-month');
+		nextBtn = document.getElementById('next-month');
+		cancelBtn = document.getElementById('cancel-date');
+		saveBtn = document.getElementById('save-date');
+		dateValue = document.getElementById('date-value');
+
+		if (!modal || !trigger) {
+			console.error('Не найдены элементы календаря');
+			return;
+		}
+
+		trigger.addEventListener('click', toggleModal);
+		prevBtn.addEventListener('click', showPrevMonth);
+		nextBtn.addEventListener('click', showNextMonth);
+		cancelBtn.addEventListener('click', cancelSelection);
+		saveBtn.addEventListener('click', saveSelection);
+		document.addEventListener('click', handleClickOutside);
+
+		dateValue.textContent = formatDateDisplay(selectedDate);
+		tempSelectedDate = new Date(selectedDate);
+		renderCalendar();
+	}
+
+	function toggleModal() {
+		const isHidden = modal.style.display === 'none' || !modal.style.display;
+		modal.style.display = isHidden ? 'block' : 'none';
+
+		if (isHidden) {
+			tempSelectedDate = new Date(selectedDate);
+			currentDate = new Date(selectedDate);
+			renderCalendar();
+		}
+	}
+
+	function hideModal() {
+		modal.style.display = 'none';
+	}
+
+	function showPrevMonth() {
+		currentDate.setMonth(currentDate.getMonth() - 1);
+		renderCalendar();
+	}
+
+	function showNextMonth() {
+		currentDate.setMonth(currentDate.getMonth() + 1);
+		renderCalendar();
+	}
+
+	function getMonthName(date) {
+		const months = [
+			'Январь',
+			'Февраль',
+			'Март',
+			'Апрель',
+			'Май',
+			'Июнь',
+			'Июль',
+			'Август',
+			'Сентябрь',
+			'Октябрь',
+			'Ноябрь',
+			'Декабрь',
+		];
+		return months[date.getMonth()];
+	}
+
+	function formatDateDisplay(date) {
+		const day = String(date.getDate()).padStart(2, '0');
+		const month = String(date.getMonth() + 1).padStart(2, '0');
+		const year = date.getFullYear();
+		return `${day}.${month}.${year}`;
+	}
+
+	function formatDateForAPI(date) {
+		const year = date.getFullYear();
+		const month = String(date.getMonth() + 1).padStart(2, '0');
+		const day = String(date.getDate()).padStart(2, '0');
+		return `${year}-${month}-${day}`;
+	}
+
+	function renderCalendar() {
+		const year = currentDate.getFullYear();
+		const month = currentDate.getMonth();
+
+		monthYear.textContent = `${getMonthName(currentDate)} ${year}`;
+
+		const firstDay = new Date(year, month, 1);
+		let firstDayOfWeek = firstDay.getDay();
+		if (firstDayOfWeek === 0) firstDayOfWeek = 7;
+
+		const startDay = new Date(firstDay);
+		startDay.setDate(firstDay.getDate() - (firstDayOfWeek - 1));
+
+		calendarDays.innerHTML = '';
+
+		for (let i = 0; i < 42; i++) {
+			const day = new Date(startDay);
+			day.setDate(startDay.getDate() + i);
+			const dayElement = createDayElement(day, month);
+			calendarDays.appendChild(dayElement);
+		}
+	}
+
+	function createDayElement(day, currentMonth) {
+		const dayElement = document.createElement('button');
+		dayElement.className = 'date-picker__day';
+		dayElement.type = 'button';
+		dayElement.textContent = day.getDate();
+
+		if (day.getMonth() !== currentMonth) {
+			dayElement.classList.add('date-picker__day--other-month');
+		}
+
+		if (isToday(day)) {
+			dayElement.classList.add('date-picker__day--today');
+		}
+
+		if (isSameDay(day, tempSelectedDate)) {
+			dayElement.classList.add('date-picker__day--selected');
+		}
+
+		if (day > new Date()) {
+			dayElement.classList.add('date-picker__day--disabled');
+			dayElement.disabled = true;
+		} else {
+			dayElement.addEventListener('click', () => handleDayClick(day));
+		}
+
+		return dayElement;
+	}
+
+	function isToday(date) {
+		const today = new Date();
+		return date.toDateString() === today.toDateString();
+	}
+
+	function isSameDay(date1, date2) {
+		return date1.toDateString() === date2.toDateString();
+	}
+
+	function handleDayClick(date) {
+		tempSelectedDate = date;
+		if (date.getMonth() !== currentDate.getMonth()) {
+			currentDate = new Date(date);
+		}
+		renderCalendar();
+	}
+
+	function cancelSelection() {
+		hideModal();
+	}
+
+	function saveSelection() {
+		selectedDate = new Date(tempSelectedDate);
+		dateValue.textContent = formatDateDisplay(selectedDate);
+		hideModal();
+		loadSchoolsForDate(selectedDate);
+	}
+
+	function handleClickOutside(event) {
+		if (!modal) return;
+
+		const modalStyle = window.getComputedStyle(modal);
+		if (modalStyle.display !== 'block') return;
+
+		const target = event.target;
+		const isClickInsideModal = modal.contains(target);
+		const isClickOnTrigger = trigger && trigger.contains(target);
+		const isClickDay = target.closest('.date-picker__day') !== null;
+
+		if (isClickInsideModal || isClickOnTrigger || isClickDay) {
+			return;
+		}
+		cancelSelection();
+	}
+
 	window.SchoolApp = {
 		changePageSize,
 		selectedDate,
 		tempSelectedDate,
+		formatDateDisplay,
 	};
 })();
