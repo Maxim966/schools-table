@@ -1,14 +1,163 @@
 @use '../variables' as *;
 @use '../mixins' as *;
 
-.date {
-	@include flex;
-	width: 100%;
-	flex: 2 1 300px;
+.date-picker {
 	position: relative;
-
-	.icon {
+	flex: 1 1 180px;
+	&__modal {
 		position: absolute;
-		right: 24px;
+		top: 100%;
+		left: 0;
+		background: $background-main;
+		border-radius: 16px;
+		padding: 20px;
+		width: 364px;
+		z-index: 1000;
+		box-shadow: 0 5px 40px 0 rgba(0, 0, 0, 0.1);
+		margin-top: 8px;
+	}
+
+	&__trigger {
+		width: 100%;
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+	}
+
+	&__header {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		margin-bottom: 20px;
+	}
+
+	&__nav-button {
+		background: none;
+		border: none;
+		width: 32px;
+		height: 32px;
+		border-radius: 6px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		cursor: pointer;
+		color: #55555c;
+		font-size: 18px;
+	}
+
+	&__month-year {
+		font-family: $font-manrope;
+		font-size: 16px;
+		font-weight: 600;
+		color: #111827;
+	}
+
+	&__weekdays {
+		display: grid;
+
+		grid-template-columns: repeat(7, 1fr);
+		gap: 5px;
+
+		div {
+			text-align: center;
+			font-size: 14px;
+			width: 34px;
+			height: 34px;
+			font-weight: 400;
+			color: $color-weeks-text;
+			padding: 4px;
+		}
+	}
+
+	&__days {
+		display: grid;
+		grid-template-columns: repeat(7, 1fr);
+		gap: 5px;
+		margin-bottom: 20px;
+	}
+
+	&__day {
+		width: 34px;
+		height: 34px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		border: none;
+		background: none;
+		border-radius: 8px;
+		font-size: 14px;
+		color: $main-color;
+		cursor: pointer;
+
+		&:hover:not(&--disabled):not(&--selected) {
+			background-color: #c3fcd2;
+		}
+
+		&--today {
+			font-weight: 600;
+		}
+
+		&--selected {
+			background-color: #33d35e;
+			color: #0e0e10;
+			font-weight: 400;
+		}
+
+		&--other-month {
+			color: #93939b;
+		}
+
+		&--disabled {
+			color: #93939b;
+			cursor: not-allowed;
+
+			&:hover {
+				background: none;
+			}
+		}
+	}
+
+	&__footer {
+		display: flex;
+		justify-content: space-between;
+		column-gap: 20px;
+		padding-top: 16px;
+	}
+
+	&__button {
+		padding: 16px 24px;
+		width: 100%;
+		border-radius: 10px;
+		font-size: 14px;
+		font-weight: 500;
+		cursor: pointer;
+		transition: all 0.2s;
+
+		&--cancel {
+			border: 1px solid #55555c;
+			&:active {
+				background-color: #f0f0f7;
+			}
+		}
+
+		&--save {
+			background-color: $main-color;
+			color: $white;
+
+			&:hover {
+				background-color: $green-hover;
+				color: $main-color;
+			}
+
+			&:disabled {
+				background-color: #d3d3de;
+				cursor: not-allowed;
+			}
+		}
+
+		&:active {
+			background-color: 2px solid $green-active;
+			color: $main-color;
+		}
 	}
 }
