@@ -42,14 +42,47 @@
 					</div>
 				</div>
 				<div class="header__bottom bottom-filter">
-					<button class="bottom-filter__date date" type="button" aria-expanded="false">
-						<span class="date__value">09 января 2024 - 15 января 2024</span>
-						<svg class="icon" width="24" height="24">
-							<use href="svg/icons/calendar.svg"></use>
-						</svg>
-					</button>
-					<select value="Регионы" class="bottom-filter__select bottom-filter__region" id="fiter-region">
-						<option name="Все регионы">Все регионы</option>
+					<div class="date-picker">
+						<button class="bottom-filter__date date date-picker__trigger" type="button" id="open-datepicker">
+							<span class="date__value" id="date-value">Выбрать период</span>
+							<svg class="icon" width="24" height="24">
+								<use href="svg/icons/calendar.svg"></use>
+							</svg>
+						</button>
+
+						<div class="date-picker__modal" id="datepicker-modal" style="display: none;">
+							<div class="date-picker__header">
+								<button class="date-picker__nav-button" id="prev-month" type="button"><svg class="icon" width="24"
+										height="24">
+										<use href="svg/icons/arrow-chevron-left.svg"></use>
+									</svg></button>
+								<div class="date-picker__month-year" id="current-month-year">Январь 2024</div>
+								<button class="date-picker__nav-button" id="next-month" type="button"><svg class="icon" width="24"
+										height="24">
+										<use href="svg/icons/arrow-chevron-right.svg"></use>
+									</svg></button>
+							</div>
+
+							<div class="date-picker__weekdays">
+								<div>ПН</div>
+								<div>ВТ</div>
+								<div>СР</div>
+								<div>ЧТ</div>
+								<div>ПТ</div>
+								<div>СБ</div>
+								<div>ВС</div>
+							</div>
+
+							<div class="date-picker__days" id="calendar-days"></div>
+
+							<div class="date-picker__footer">
+								<button class="date-picker__button date-picker__button--cancel" id="cancel-date">Отмена</button>
+								<button class="date-picker__button date-picker__button--save" id="save-date">Сохранить</button>
+							</div>
+						</div>
+					</div>
+					<select value="Регионы" class="bottom-filter__select bottom-filter__region" id="filter-region">
+						<option name="Все регионы" value="">Все регионы</option>
 					</select>
 					<select value="Фед. округи" class="bottom-filter__select bottom-filter__district" id="filter-district">
 						<option name="Все фед. округи">Все фед. округи</option>
@@ -115,45 +148,34 @@
 							</tr>
 						</thead>
 						<tbody>
-							<tr>
-								<td>
-									<input type="checkbox" class="table__select-check" id="select-1" aria-label="Область">
-									<span class="table__region">Белгородская область</span>
-								</td>
-								<td>
-									<span class="table__district">Центральный федеральный округ</span>
-								</td>
-								<td>
-									<span class="table__name">МБОУ Средняя общеобразовательная школа №2</span>
-								</td>
-								<td>
-									<span class="table__address">ул. Николая Гондатти, д. 13 ул. Н. Гондатти 13 ; ул. Н. Зелинского
-										22</span>
-								</td>
-								<td>
-									<span class="table__education">Среднее</span>
-								</td>
-							</tr>
-							<tr>
-								<td>
-									<input type="checkbox" class="table__select-check" id="select-2" aria-label="Область">
-									<span class="table__region">Брянская область</span>
-								</td>
-								<td>
-									<span class="table__district">Центральный федеральный округ</span>
-								</td>
-								<td>
-									<span class="table__name">МБОУ Основная общеобразовательная школа №3</span>
-								</td>
-								<td>
-									<span class="table__address">с. Засечное, ул. Изумрудная 8А</span>
-								</td>
-								<td>
-									<span class="table__education">Среднее</span>
-								</td>
-							</tr>
 						</tbody>
 					</table>
+				</div>
+				<div class="pagination pagination__container">
+
+
+					<div class="pagination__nav">
+						<!-- <button class="page-btn prev-btn" disabled>
+							←
+						</button>
+
+						<div class="page-numbers"></div>
+
+						<button class="page-btn next-btn" disabled>
+							→
+						</button> -->
+					</div>
+					<div class="pagination__info page">
+						<div class="page__info">0-0 из 0 записей</div>
+						<div class="page__size-selector">
+							<span>Показывать</span>
+							<select class="page__size-select">
+								<option value="10">10</option>
+								<option value="15">15</option>
+								<option value="20">20</option>
+							</select>
+						</div>
+					</div>
 				</div>
 			</main>
 		</div>
