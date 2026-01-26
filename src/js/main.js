@@ -487,6 +487,72 @@
 		}
 	}
 
+	function setupFilterHandlers() {
+		const regionSelect = document.getElementById('filter-region');
+		const districtSelect = document.getElementById('filter-district');
+
+		if (regionSelect) {
+			regionSelect.addEventListener('change', () => {
+				console.log('Изменен регион:', regionSelect.value);
+				loadSchoolsForDate(selectedDate);
+			});
+		}
+
+		if (districtSelect) {
+			districtSelect.addEventListener('change', () => {
+				console.log('Изменен округ:', districtSelect.value);
+				loadSchoolsForDate(selectedDate);
+			});
+		}
+
+		const searchInput = document.getElementById('header-search');
+		if (searchInput) {
+			let searchTimeout;
+			searchInput.addEventListener('input', () => {
+				clearTimeout(searchTimeout);
+				searchTimeout = setTimeout(() => {
+					performSearch(searchInput.value);
+				}, 500);
+			});
+		}
+
+		const downloadBtn = document.querySelector('.header__button-download');
+		if (downloadBtn) {
+			downloadBtn.addEventListener('click', () => {
+				console.log('в будущем');
+			});
+		}
+
+		const clearSearchBtn = document.querySelector('.header__clear-btn');
+		if (clearSearchBtn) {
+			clearSearchBtn.addEventListener('click', () => {
+				const searchInput = document.getElementById('header-search');
+				if (searchInput) {
+					searchInput.value = '';
+					performSearch('');
+				}
+			});
+		}
+	}
+
+	function performSearch(searchTerm) {
+		const rows = document.querySelectorAll('.table-data tbody tr');
+		if (!rows || rows.length === 0) return;
+
+		if (!searchTerm.trim()) {
+			rows.forEach(row => {
+				row.style.display = '';
+			});
+			return;
+		}
+
+		const term = searchTerm.toLowerCase();
+		rows.forEach(row => {
+			const text = row.textContent.toLowerCase();
+			row.style.display = text.includes(term) ? '' : 'none';
+		});
+	}
+
 	window.SchoolApp = {
 		loadSchoolsForDate,
 		changePageSize,
