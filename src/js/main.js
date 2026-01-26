@@ -444,6 +444,49 @@
 		return uniqueLevels.join(', ') || 'Не указано';
 	}
 
+	function updateSchoolCount(totalCount) {
+		const pageSizeSelect = document.querySelector('.page__size-select');
+		const pageSize = pageSizeSelect ? parseInt(pageSizeSelect.value) : 10;
+
+		const start = 1;
+		const end = Math.min(pageSize, totalCount);
+
+		const pageInfo = document.querySelector('.page__info');
+		if (pageInfo) {
+			pageInfo.textContent = `${start}-${end} из ${totalCount}`;
+		}
+	}
+
+	async function changePageSize(newSize) {
+		showLoading();
+
+		try {
+			currentFilters.count = newSize;
+			currentFilters.page = 1;
+
+			const schoolsData = await fetchSchools(currentFilters);
+			updateTable(schoolsData.list);
+			updateSchoolCount(schoolsData.total_count);
+		} catch (error) {
+			console.error('Ошибка при изменении размера страницы:', error);
+			showError('Ошибка при изменении размера страницы');
+		} finally {
+			hideLoading();
+		}
+	}
+
+	function setupPaginationHandlers() {
+		const pageSizeSelect = document.querySelector('.page__size-select');
+		if (pageSizeSelect) {
+			const newSelect = pageSizeSelect.cloneNode(true);
+			pageSizeSelect.parentNode.replaceChild(newSelect, pageSizeSelect);
+
+			newSelect.addEventListener('change', e => {
+				changePageSize(parseInt(e.target.value));
+			});
+		}
+	}
+
 	window.SchoolApp = {
 		loadSchoolsForDate,
 		changePageSize,
