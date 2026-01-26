@@ -123,6 +123,47 @@
 		}
 	}
 
+	async function initFilters() {
+		try {
+			const [regions, federalDistricts] = await Promise.all([
+				fetchRegions(),
+				fetchFederalDistricts(),
+			]);
+
+			const regionSelect = document.getElementById('filter-region');
+			const districtSelect = document.getElementById('filter-district');
+
+			// Очищаем и заполняем селекты
+			regionSelect.innerHTML = '<option value="">Все регионы</option>';
+			districtSelect.innerHTML = '<option value="">Все фед. округи</option>';
+
+			// Заполняем регионы
+			if (regions && regions.length > 0) {
+				regions.forEach(region => {
+					const option = document.createElement('option');
+					option.value = region.id;
+					option.textContent = region.name;
+					regionSelect.appendChild(option);
+				});
+			}
+
+			// Заполняем федеральные округа
+			if (federalDistricts && federalDistricts.length > 0) {
+				federalDistricts.forEach(district => {
+					const option = document.createElement('option');
+					option.value = district.id;
+					option.textContent = district.name;
+					districtSelect.appendChild(option);
+				});
+			}
+
+			return { regions, federalDistricts };
+		} catch (error) {
+			console.error('Ошибка инициализации фильтров:', error);
+			return { regions: [], federalDistricts: [] };
+		}
+	}
+
 	window.SchoolApp = {
 		changePageSize,
 		selectedDate,
