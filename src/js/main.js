@@ -553,6 +553,67 @@
 		});
 	}
 
+	function showLoading() {
+		let loader = document.getElementById('loading-indicator');
+		if (!loader) {
+			loader = document.createElement('div');
+			loader.id = 'loading-indicator';
+			loader.style.cssText = `
+				position: fixed;
+				top: 0;
+				left: 0;
+				width: 100%;
+				height: 100%;
+				background: rgba(255, 255, 255, 0.8);
+				display: flex;
+				justify-content: center;
+				align-items: center;
+				z-index: 10000;
+				font-size: 18px;
+				color: #333;
+			`;
+			loader.textContent = 'Загрузка...';
+			document.body.appendChild(loader);
+		}
+		loader.style.display = 'flex';
+	}
+
+	function hideLoading() {
+		const loader = document.getElementById('loading-indicator');
+		if (loader) {
+			loader.style.display = 'none';
+		}
+	}
+
+	function showError(message) {
+		let errorDiv = document.getElementById('error-message');
+
+		if (!errorDiv) {
+			errorDiv = document.createElement('div');
+			errorDiv.id = 'error-message';
+			errorDiv.style.cssText = `
+				position: fixed;
+				top: 20px;
+				right: 20px;
+				background: #dc3545;
+				color: white;
+				padding: 15px 20px;
+				border-radius: 5px;
+				box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+				z-index: 1000;
+				display: none;
+			`;
+			document.body.appendChild(errorDiv);
+		}
+
+		errorDiv.textContent = message;
+		errorDiv.style.display = 'block';
+
+		setTimeout(() => {
+			errorDiv.style.display = 'none';
+		}, 5000);
+	}
+
 	window.SchoolApp = {
 		loadSchoolsForDate,
 		changePageSize,
