@@ -100,11 +100,8 @@
 
 		const url = `${SCHOOLS_URL}?${queryParams.toString()}`;
 
-		console.log(url);
-
 		try {
 			const data = await fetchWithCache(url, 30000);
-			console.log(data);
 
 			if (!data) {
 				console.warn('Пустой ответ от сервера');
@@ -347,7 +344,6 @@
 	}
 
 	async function loadSchoolsForDate(date) {
-		console.log(`Загружаем школы за ${formatDateDisplay(date)}...`);
 		showLoading();
 
 		try {
@@ -614,11 +610,27 @@
 		}, 5000);
 	}
 
+	async function initApp() {
+		try {
+			await initFilters();
+			initDatePicker();
+			setupFilterHandlers();
+			await loadSchoolsForDate(selectedDate);
+			setupPaginationHandlers();
+		} catch (error) {
+			console.error('Ошибка инициализации:', error);
+			showError('Ошибка инициализации приложения');
+		}
+	}
+
 	window.SchoolApp = {
+		initApp,
 		loadSchoolsForDate,
 		changePageSize,
 		selectedDate,
 		tempSelectedDate,
 		formatDateDisplay,
 	};
+
+	document.addEventListener('DOMContentLoaded', initApp);
 })();
