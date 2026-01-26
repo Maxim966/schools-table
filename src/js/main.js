@@ -346,7 +346,106 @@
 		cancelSelection();
 	}
 
+	async function loadSchoolsForDate(date) {
+		console.log(`Загружаем школы за ${formatDateDisplay(date)}...`);
+		showLoading();
+
+		try {
+			const pageSizeSelect = document.querySelector('.page__size-select');
+			const pageSize = pageSizeSelect ? parseInt(pageSizeSelect.value) : 10;
+
+			const params = {
+				updated_at: formatDateForAPI(date),
+				page: 1,
+				count: pageSize,
+			};
+
+			const regionSelect = document.getElementById('filter-region');
+			const districtSelect = document.getElementById('filter-district');
+
+			if (regionSelect && regionSelect.value) {
+				params.region_id = regionSelect.value;
+			}
+
+			if (districtSelect && districtSelect.value) {
+				params.federal_district_id = districtSelect.value;
+			}
+
+			const schoolsData = await fetchSchools(params);
+
+			currentFilters = params;
+			updateTable(schoolsData.list);
+			updateSchoolCount(schoolsData.total_count);
+		} catch (error) {
+			console.error('Ошибка загрузки школ:', error);
+			showError('Ошибка при загрузке данных');
+		} finally {
+			hideLoading();
+		}
+	}
+
+	function updateTable(schools) {
+		const tbody = document.querySelector('.table-data tbody');
+		if (!tbody) {
+			console.error('Не найден tbody в таблице');
+			return;
+		}
+
+		tbody.innerHTML = '';
+
+		if (!schools || schools.length === 0) {
+			const tr = document.createElement('tr');
+			tr.innerHTML = `
+				<td colspan="5" style="padding: 40px;">
+					Нет данных для отображения
+				</td>
+			`;
+			tbody.appendChild(tr);
+			return;
+		}
+
+		schools.forEach((school, index) => {
+			const tr = document.createElement('tr');
+			tr.innerHTML = `
+			<td>
+				<input type="checkbox" class="table__select-check" data-uuid="${school.uuid || index}" id="select-${index}">
+				<span class="table__region">${school.edu_org?.region?.name || 'Не указан'}</span>
+			</td>
+			<td>
+				<span class="table__district">${school.edu_org?.federal_district?.name || 'Не указан'}</span>
+			</td>
+			<td>
+				<span class="table__name">${school.edu_org?.short_name || school.edu_org?.full_name || 'Не указано'}</span>
+			</td>
+			<td>
+				<span class="table__address">${school.edu_org?.contact_info?.post_address || 'Не указан'}</span>
+			</td>
+			<td>
+				<span class="table__education">${getEducationLevel(school)}</span>
+			</td>
+		`;
+			tbody.appendChild(tr);
+		});
+	}
+
+	function getEducationLevel(school) {
+		if (
+			!school.educational_programs ||
+			school.educational_programs.length === 0
+		) {
+			return 'Не указано';
+		}
+
+		const levels = school.educational_programs
+			.map(p => p.edu_level?.name)
+			.filter(name => name && name.trim() !== '');
+
+		const uniqueLevels = [...new Set(levels)];
+		return uniqueLevels.join(', ') || 'Не указано';
+	}
+
 	window.SchoolApp = {
+		loadSchoolsForDate,
 		changePageSize,
 		selectedDate,
 		tempSelectedDate,
